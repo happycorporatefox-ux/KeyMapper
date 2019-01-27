@@ -31,10 +31,20 @@
 
     <androidx.preference.PreferenceCategory android:title="@string/title_pref_category_ime_picker">
         <androidx.preference.SwitchPreference
+            android:defaultValue="@bool/default_value_auto_change_ime_on_connection"
+            android:key="@string/key_pref_auto_change_ime_on_connection"
+            android:summary="@string/summary_pref_auto_change_ime_on_connection"
+            android:title="@string/title_pref_auto_change_ime_on_connection" />
+
+        <androidx.preference.SwitchPreference
             android:defaultValue="@bool/default_value_auto_show_ime_picker"
             android:key="@string/key_pref_auto_show_ime_picker"
             android:summary="@string/summary_pref_auto_show_ime_picker"
             android:title="@string/title_pref_auto_show_ime_picker" />
+
+        <io.github.sds100.keymapper.Views.CancellableMultiSelectListPreference
+            android:key="@string/key_pref_bluetooth_devices"
+            android:title="@string/title_pref_bluetooth_devices" />
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
@@ -43,26 +53,12 @@
 
         <!-- This must be at the top of the category-->
         <androidx.preference.Preference
-            android:order="1"
             android:selectable="false"
             android:summary="@string/summary_pref_category_root" />
 
         <androidx.preference.SwitchPreference
-            android:defaultValue="@bool/default_value_auto_change_ime_on_connection"
-            android:key="@string/key_pref_auto_change_ime_on_connection"
-            android:order="3"
-            android:summary="@string/summary_pref_auto_change_ime_on_connection"
-            android:title="@string/title_pref_auto_change_ime_on_connection" />
-
-        <io.github.sds100.keymapper.Views.CancellableMultiSelectListPreference
-            android:key="@string/key_pref_bluetooth_devices"
-            android:order="3"
-            android:title="@string/title_pref_bluetooth_devices" />
-
-        <androidx.preference.SwitchPreference
             android:defaultValue="@bool/default_value_allow_root_features"
             android:key="@string/key_pref_allow_root_features"
-            android:order="2"
             android:summary="@string/summary_pref_allow_root_features"
             android:title="@string/title_pref_allow_root_features" />
 
