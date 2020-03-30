@@ -20,11 +20,6 @@ class AppListViewModel internal constructor(
 
     val filteredAppModelList = MediatorLiveData<List<AppListItemModel>>().apply {
         fun filter(query: String) {
-            if (query.isBlank()) {
-                value = mAppModelList.value ?: listOf()
-                return
-            }
-
             value = mAppModelList.value?.filter {
                 it.appName.toLowerCase(Locale.getDefault()).contains(query)
             } ?: listOf()
