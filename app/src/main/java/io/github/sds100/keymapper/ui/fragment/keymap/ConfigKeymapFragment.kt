@@ -171,12 +171,12 @@ class ConfigKeymapFragment : Fragment() {
         intArray(R.array.config_keymap_fragments).map {
             when (it) {
 
-                int(R.integer.fragment_id_actions) -> it to { KeymapActionListFragment() }
+                int(R.integer.fragment_id_action_list) -> it to { KeymapActionListFragment() }
                 int(R.integer.fragment_id_trigger) -> it to { TriggerFragment() }
-                int(R.integer.fragment_id_keymap_constraints) -> it to { KeymapConstraintListFragment() }
+                int(R.integer.fragment_id_constraint_list) -> it to { KeymapConstraintListFragment() }
                 int(R.integer.fragment_id_trigger_options) -> it to { TriggerOptionsFragment() }
-                int(R.integer.fragment_id_trigger_and_actions) -> it to { TriggerAndActionsFragment() }
-                int(R.integer.fragment_id_keymap_constraints_and_more) -> it to { ConstraintsAndOptionsFragment() }
+                int(R.integer.fragment_id_trigger_and_action_list) -> it to { TriggerAndActionsFragment() }
+                int(R.integer.fragment_id_constraints_and_options) -> it to { ConstraintsAndOptionsFragment() }
                 int(R.integer.fragment_id_config_keymap_all) -> it to { AllFragments() }
 
                 else -> throw Exception("Don't know how to instantiate a fragment for this id $id")
