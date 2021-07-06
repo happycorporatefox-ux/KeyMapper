@@ -4,8 +4,10 @@ Check it out at docs.keymapper.club.
 • Action to broadcast intent, start activity and start service.
 • Action to toggle the notification drawer and the quick settings drawer.
 • Action to call a phone number.
+• Action to play a sound.
 • A repeat limit action option.
 • A logging page.
+• A better way to report bugs.
 
 A lot of bug fixes and performance improvements.
 
