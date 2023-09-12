@@ -9,7 +9,6 @@ import io.github.sds100.keymapper.R
 import io.github.sds100.keymapper.util.ui.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import kotlin.math.roundToInt
 
 enum class ScreenshotTouchType {
@@ -20,8 +19,8 @@ class SwipePickDisplayCoordinateViewModel(
     resourceProvider: ResourceProvider
 ) : ViewModel(), ResourceProvider by resourceProvider, PopupViewModel by PopupViewModelImpl() {
 
-    public val screenshotTouchTypeStart = ScreenshotTouchType.START;
-    public val screenshotTouchTypeEnd = ScreenshotTouchType.END;
+    val screenshotTouchTypeStart = ScreenshotTouchType.START
+    val screenshotTouchTypeEnd = ScreenshotTouchType.END
     private val xStart = MutableStateFlow<Int?>(null)
     private val yStart = MutableStateFlow<Int?>(null)
     private val xEnd = MutableStateFlow<Int?>(null)
@@ -91,7 +90,7 @@ class SwipePickDisplayCoordinateViewModel(
         fingerCount ?: return@combine false
         duration ?: return@combine false
 
-        fingerCount >= 1 && duration > 0
+        fingerCount in 1..9 && duration > 0
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
 
     val isDoneButtonEnabled: StateFlow<Boolean> = combine(isCoordinatesValid, isOptionsValid) { isCoordinatesValid, isOptionsValid ->
@@ -100,7 +99,7 @@ class SwipePickDisplayCoordinateViewModel(
 
     fun selectedScreenshot(newBitmap: Bitmap, displaySize: Point) {
 
-        _screenshotTouchType.value = ScreenshotTouchType.START;
+        _screenshotTouchType.value = ScreenshotTouchType.START
 
         //check whether the height and width of the bitmap match the display size, even when it is rotated.
         if (
