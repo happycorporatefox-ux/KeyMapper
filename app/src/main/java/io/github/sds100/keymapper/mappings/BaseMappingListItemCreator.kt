@@ -2,9 +2,9 @@ package io.github.sds100.keymapper.mappings
 
 import io.github.sds100.keymapper.R
 import io.github.sds100.keymapper.actions.Action
-import io.github.sds100.keymapper.actions.ActionUiHelper
+import io.github.sds100.keymapper.actions.ActionUiHelperOld
 import io.github.sds100.keymapper.constraints.ConstraintMode
-import io.github.sds100.keymapper.constraints.ConstraintUiHelper
+import io.github.sds100.keymapper.constraints.ConstraintUiHelperOld
 import io.github.sds100.keymapper.util.Error
 import io.github.sds100.keymapper.util.ui.ChipUi
 import io.github.sds100.keymapper.util.ui.IconInfo
@@ -15,11 +15,11 @@ import io.github.sds100.keymapper.util.ui.ResourceProvider
  */
 abstract class BaseMappingListItemCreator<M : Mapping<A>, A : Action>(
     private val displayMapping: DisplaySimpleMappingUseCase,
-    private val actionUiHelper: ActionUiHelper<M, A>,
+    private val actionUiHelper: ActionUiHelperOld<M, A>,
     private val resourceProvider: ResourceProvider,
 ) : ResourceProvider by resourceProvider {
 
-    private val constraintUiHelper = ConstraintUiHelper(displayMapping, resourceProvider)
+    private val constraintUiHelper = ConstraintUiHelperOld(displayMapping, resourceProvider)
 
     fun getActionChipList(mapping: M, showDeviceDescriptors: Boolean): List<ChipUi> = sequence {
         val midDot = getString(R.string.middot)
