@@ -5,6 +5,7 @@ Key Mapper 3.0 is here! 🎉
 🗂️ Grouping key maps into folders with shared constraints.
 
 🔦 You can now change the flashlight brightness. Tip: use the constraint for when the flashlight is showing to remap your volume buttons to change the brightness.
+
 🛜 Send HTTP requests with a new action.
 
 ❤️ There are also tonnes of improvements to make your key mapping experience more enjoyable.
