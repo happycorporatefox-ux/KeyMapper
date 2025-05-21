@@ -16,21 +16,17 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.findNavController
-import io.github.sds100.keymapper.base.ActivityViewModel
-import io.github.sds100.keymapper.base.BaseMainActivity
+import dagger.hilt.android.AndroidEntryPoint
 import io.github.sds100.keymapper.base.NavAppDirections
 import io.github.sds100.keymapper.base.compose.KeyMapperTheme
 import io.github.sds100.keymapper.base.databinding.FragmentComposeBinding
-import io.github.sds100.keymapper.base.home.BaseHomeViewModel
-import io.github.sds100.keymapper.base.home.HomeDestination
-import io.github.sds100.keymapper.base.home.HomeScreen
 import io.github.sds100.keymapper.base.utils.ui.setupNavigation
 import io.github.sds100.keymapper.base.utils.ui.showPopups
 
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private val homeViewModel: HomeViewModel by activityViewModels()
-    private val activityViewModel: ActivityViewModel by activityViewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,16 +40,6 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        val startDestination =
-            if (!activityViewModel.handledActivityLaunchIntent &&
-                requireActivity().intent?.action == BaseMainActivity.ACTION_USE_FLOATING_BUTTONS
-            ) {
-                activityViewModel.handledActivityLaunchIntent = true
-                HomeDestination.FloatingButtons
-            } else {
-                HomeDestination.KeyMaps
-            }
-
         FragmentComposeBinding.inflate(inflater, container, false).apply {
             composeView.apply {
                 // Dispose of the Composition when the view's LifecycleOwner
@@ -75,7 +61,6 @@ class HomeFragment : Fragment() {
                                 findNavController().navigate(NavAppDirections.actionGlobalAboutFragment())
                             },
                             finishActivity = requireActivity()::finish,
-                            startDestination = startDestination,
                         )
                     }
                 }
