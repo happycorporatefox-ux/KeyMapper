@@ -34,10 +34,10 @@ int keylayoutmap_load(const char* filename, KeyLayoutMapHandle* out_handle);
 // Returns 0 on success, non-zero error code on failure
 int keylayoutmap_load_contents(const char* filename, const char* contents, KeyLayoutMapHandle* out_handle);
 
-// Map a key (scan code or usage code) to Android key code
+// Map a key (scan code) to Android key code
 // Returns 0 on success, non-zero error code on failure
 // On success, *out_key_code and *out_flags will be set
-int keylayoutmap_map_key(KeyLayoutMapHandle handle, int32_t scan_code, int32_t usage_code,
+int keylayoutmap_map_key(KeyLayoutMapHandle handle, int32_t scan_code,
                          int32_t* out_key_code, uint32_t* out_flags);
 
 // Map an axis (scan code) to AxisInfo

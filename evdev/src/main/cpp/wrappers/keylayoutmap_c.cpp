@@ -42,7 +42,7 @@ int keylayoutmap_load_contents(const char* filename, const char* contents, KeyLa
     return 0; // Success
 }
 
-int keylayoutmap_map_key(KeyLayoutMapHandle handle, int32_t scan_code, int32_t usage_code,
+int keylayoutmap_map_key(KeyLayoutMapHandle handle, int32_t scan_code,
                          int32_t* out_key_code, uint32_t* out_flags) {
     if (!handle || !out_key_code || !out_flags) {
         return -1; // Invalid argument
@@ -55,7 +55,8 @@ int keylayoutmap_map_key(KeyLayoutMapHandle handle, int32_t scan_code, int32_t u
         return -1; // Invalid handle
     }
 
-    android::status_t status = (*map_ptr)->mapKey(scan_code, usage_code, out_key_code, out_flags);
+    // Pass 0 for usage_code as it's not used
+    android::status_t status = (*map_ptr)->mapKey(scan_code, 0, out_key_code, out_flags);
     return static_cast<int>(status);
 }
 
