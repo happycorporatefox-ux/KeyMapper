@@ -7,7 +7,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 @Parcelize
 data class GrabDeviceRequest(
-    val device: EvdevDeviceInfo,
+    val name: String,
+    val bus: Int,
+    val vendor: Int,
+    val product: Int,
     /**
      * The Android key codes to add support for from this device.
      *
@@ -23,14 +26,20 @@ data class GrabDeviceRequest(
 
         other as GrabDeviceRequest
 
-        if (device != other.device) return false
+        if (name != other.name) return false
+        if (bus != other.bus) return false
+        if (vendor != other.vendor) return false
+        if (product != other.product) return false
         if (!extraKeyCodes.contentEquals(other.extraKeyCodes)) return false
 
         return true
     }
 
     override fun hashCode(): Int {
-        var result = device.hashCode()
+        var result = name.hashCode()
+        result = 31 * result + bus.hashCode()
+        result = 31 * result + vendor.hashCode()
+        result = 31 * result + product.hashCode()
         result = 31 * result + extraKeyCodes.contentHashCode()
         return result
     }
